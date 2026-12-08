@@ -35,6 +35,16 @@
       url = "github:zhaofengli/nix-homebrew";
     };
 
+    jj-waltz = {
+      url = "github:EzraCerpac/jj-waltz";
+      flake = false;
+    };
+
+    jj-waltz-tap = {
+      url = "github:EzraCerpac/homebrew-tap";
+      flake = false;
+    };
+
     schpet-tap = {
       url = "github:schpet/homebrew-tap";
       flake = false;

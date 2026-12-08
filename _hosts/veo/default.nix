@@ -27,6 +27,7 @@
       cacert
       claude-code
       cloc
+      codegraph
       dbeaver-bin
       difftastic
       ffmpeg
@@ -50,7 +51,7 @@
       alejandra
       nmap
       nodejs
-      opencode
+      #opencode
       package-version-server
       plantuml
       postgresql_18
@@ -75,6 +76,8 @@
       rustc
     ];
 
+    home.file.".codex/skills/jj-waltz".source = "${inputs.jj-waltz}/skills/jj-waltz";
+
     home.file.".ssh/config".text = ''
       Include ~/.orbstack/ssh/config
 
@@ -91,11 +94,11 @@
       ])
       ++ [
         "node_modules/.bin"
-        "~/.local/npm-packages/bin"
-        "~/.local/bin"
-        "~/bin"
-        "~/go/bin"
-        "~/.cargo/bin"
+        "$HOME/.local/npm-packages/bin"
+        "$HOME/.local/bin"
+        "$HOME/bin"
+        "$HOME/go/bin"
+        "$HOME/.cargo/bin"
       ];
 
     home.sessionVariables = {
@@ -104,9 +107,7 @@
 
     programs.awscli = {
       enable = true;
-      package = pkgs.awscli.overrideAttrs (_: {
-        doCheck = false;
-      });
+      package = pkgs.awscli2;
     };
 
     programs.dircolors.enable = true;
@@ -121,6 +122,9 @@
       shellAliases = {};
       shellInit = ''
         set -g fish_greeting ""
+        if command -q jw
+          jw shell init fish | source
+        end
       '';
     };
     programs.fzf.enable = true;
@@ -398,6 +402,7 @@ in {
     user = "sean";
     autoMigrate = true;
     taps = {
+      "EzraCerpac/homebrew-tap" = inputs.jj-waltz-tap;
       "schpet/homebrew-tap" = inputs.schpet-tap;
       "mrinalwadhwa/homebrew-unramble" = inputs.unramble-tap;
     };
@@ -413,6 +418,7 @@ in {
     };
 
     brews = [
+      "EzraCerpac/tap/jj-waltz"
       "schpet/homebrew-tap/linear"
       "mole"
     ];
