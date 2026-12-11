@@ -157,7 +157,71 @@
         auto-save-nvim
         orgmode
         nvim-web-devicons
-        nvim-treesitter.withAllGrammars
+        (nvim-treesitter.withPlugins (grammars:
+          with grammars; [
+            apex
+            bash
+            bitbake
+            c
+            c_sharp
+            cmake
+            comment
+            cpp
+            css
+            csv
+            cuda
+            devicetree
+            diff
+            dockerfile
+            editorconfig
+            fish
+            gitattributes
+            gitignore
+            glsl
+            go
+            gomod
+            gosum
+            groovy
+            hcl
+            html
+            ini
+            java
+            javascript
+            jinja
+            jjdescription
+            json
+            just
+            kconfig
+            kotlin
+            lua
+            make
+            markdown
+            markdown_inline
+            meson
+            nix
+            objc
+            pkl
+            po
+            properties
+            proto
+            python
+            requirements
+            ruby
+            rust
+            scss
+            soql
+            sql
+            swift
+            terraform
+            toml
+            tsv
+            tsx
+            typescript
+            vim
+            vimdoc
+            xml
+            yaml
+          ]))
         noice-nvim
         which-key-nvim
         gitsigns-nvim
