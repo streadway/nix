@@ -20,7 +20,6 @@
 in {
   imports = with nixos-raspberrypi.nixosModules; [
     raspberry-pi-5.base
-    raspberry-pi-5.page-size-16k
     raspberry-pi-5.display-vc4
   ];
 
@@ -72,13 +71,9 @@ in {
     })
 
     {
-      nixpkgs.config = {
-        allowUnfree = true;
-        allowUnfreePredicate = _: true;
-      };
+      nixpkgs.config.allowUnfree = true;
 
       nix = {
-        package = lib.mkForce pkgs.nix;
         settings = {
           experimental-features = "nix-command flakes";
           trusted-users = [
@@ -214,6 +209,7 @@ in {
         enable = true;
         settings = {
           panels.disable_sanitize_html = true;
+          security.secret_key = "$__file{/var/lib/grafana/secret_key}";
           server = {
             http_addr = "0.0.0.0";
             http_port = 3001;

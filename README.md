@@ -19,3 +19,7 @@ Run commands from this directory:
 - `sudo nixos-rebuild switch --flake .#ws-srt`
 - `sudo nixos-rebuild switch --flake .#pi`
 - `sudo nixos-rebuild switch --flake .#nx`
+
+Grafana on `pi` reads its encryption key from `/var/lib/grafana/secret_key`.
+Before starting Grafana, provide that file with owner `grafana:grafana` and
+mode `0600`. When upgrading an existing Grafana database, use its current key.
