@@ -1,0 +1,54 @@
+# Samsung and Tizen DNS denylist for Blocky.
+# Viewing recognition: https://arxiv.org/abs/2409.06203
+# https://watchingthewatchers.github.io/watchingthewatchers/
+/(^|\.)samsungacr\.com$/
+/^acr[0-9]+\.samsungcloudsolution\.com$/
+/^acr-[a-z0-9]{2,4}-prd\.samsungcloud\.tv$/
+
+# Samsung advertising, ad measurement, and home-screen promotions.
+# https://github.com/dgomesbr/fightback-consumer-tv/blob/main/guides/vendors/samsung-tizen.md
+adconsent.samsungrs.com
+/(^|\.)adgrx\.com$/
+ads.samsung.com
+gamespromotion.samsungcloudsolution.com
+img-resize-cdn-prod.samsungnyc.com
+/(^|\.)samsungadhub\.com$/
+samsungads.adsmeasurement.com
+/(^|\.)samsungads\.com$/
+samsungtv-d.openx.net
+/(^|\.)samsungtvads\.com$/
+sca.samsung.com
+sspapi-prd.samsungrs.com
+
+# Device and app analytics, diagnostic uploads, and TV Plus viewing beacons.
+# https://github.com/Okazakee/tv-dns-blocklist/blob/main/blocklist.txt
+/^[a-z]pu\.samsungelectronics\.com$/
+analytics.bigdata.samsung.com
+bigdata.ssp.samsung.com
+connecttv.pelmorex.com
+dc.di.atlas.samsung.com
+dc.di.runestone.samsung.com
+devicelog.samsungcloudsolution.net
+dls.di.atlas.samsung.com
+event-tracking.samsung.com
+log.internetat.tv
+musicid.samsungcloudsolution.com
+nmetrics.samsung.com
+prderrordumphsm.samsungcloudsolution.com
+prderrordumpssm.samsungcloudsolution.net
+qoe.samsungcloud.tv
+regi.di.atlas.samsung.com
+samsung-beacons.xumo.com
+sas.samsungcloudsolution.com
+smetrics.samsung.com
+ureca.samsungapps.com
+/^tvpn(?:dynamic)?log(?:op|od|os)[a-z]{2,4}\.samsungcloud\.tv$/
+
+# SmartThings and Bixby cloud transport. Blocking these can disable remote
+# controls, camera streaming and alerts, cloud automations, and voice commands.
+# https://eula.samsungiotcloud.com/legal/europe/en/pps.html
+# https://developer.samsung.com/smarttv/develop/api-references/samsung-product-api-references/voiceinteraction-api.html
+/(^|\.)aibixby\.com$/
+/(^|\.)api\.smartthings\.com$/
+/(^|\.)connect\.smartthings\.com$/
+/(^|\.)samsungiotcloud\.com$/

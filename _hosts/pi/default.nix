@@ -328,9 +328,10 @@ in {
           blocking = {
             denylists = {
               ads = ["https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts"];
+              samsung-tizen = ["${./samsung-tizen-blocklist.txt}"];
             };
             clientGroupsBlock = {
-              default = ["ads"];
+              default = ["ads" "samsung-tizen"];
             };
           };
 
